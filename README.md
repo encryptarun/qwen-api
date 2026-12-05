@@ -122,9 +122,7 @@ The public instance is available at: `https://qwen.aikit.club`
 
 ### Self-hosting
 
-This repository publishes the API documentation and OpenAPI specification for the hosted service. The Cloudflare Worker source and deployment configuration are unavailable here, so this repository cannot be deployed as a self-hosted instance.
-
-Importing `qwen.json` configures an API client. Changing its server URL points that client at an existing server.
+You can import `qwen.json` into Postman to test the hosted API. Running your own instance requires the Cloudflare Worker source and deployment configuration, which are unavailable in this repository.
 
 ## 💡 Usage Examples
 
