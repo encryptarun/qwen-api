@@ -1,0 +1,58 @@
+name: Refresh WAF Cookie
+
+on:
+  schedule:
+    # Keep the Worker supplied with a valid x5sec cookie. The Worker also
+    # dispatches this workflow from its Cloudflare cron trigger, so a delayed
+    # GitHub schedule does not leave the API without clearance.
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-waf-cookie
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Solve Baxia slider
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends xvfb
+
+      - name: Cache Camoufox browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/camoufox
+          key: camoufox-${{ runner.os }}-${{ hashFiles('scripts/requirements.txt') }}
+
+      - name: Install Python dependencies
+        run: pip install --requirement scripts/requirements.txt
+
+      - name: Download Camoufox browser
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m camoufox fetch
+
+      - name: Solve challenge and publish cookie
+        env:
+          QWEN_MINT_URL: ${{ secrets.QWEN_MINT_URL }}
+          QWEN_MINT_SECRET: ${{ secrets.QWEN_MINT_SECRET }}
+        run: python scripts/x5sec_cookie.py

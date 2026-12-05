@@ -124,6 +124,10 @@ The public instance is available at: `https://qwen.aikit.club`
 
 You can import `qwen.json` into Postman to test the hosted API. Running your own instance requires the Cloudflare Worker source and deployment configuration, which are unavailable in this repository.
 
+### WAF Cookie
+
+This GitHub Actions worker generates a fresh Aliyun Baxia `x5sec` cookie every 10 minutes and sends it to the Cloudflare Worker.
+
 ## 💡 Usage Examples
 
 ### Authentication
