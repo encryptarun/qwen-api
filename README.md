@@ -120,6 +120,12 @@ Unknown routes redirect to `https://chat.qwen.ai`. API errors use an OpenAI-styl
 
 The public instance is available at: `https://qwen.aikit.club`
 
+### Self-hosting
+
+This repository publishes the API documentation and OpenAPI specification for the hosted service. The Cloudflare Worker source and deployment configuration are unavailable here, so this repository cannot be deployed as a self-hosted instance.
+
+Importing `qwen.json` configures an API client. Changing its server URL points that client at an existing server.
+
 ## 💡 Usage Examples
 
 ### Authentication
