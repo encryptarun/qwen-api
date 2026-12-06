@@ -261,7 +261,7 @@ def main() -> int:
     for attempt in range(1, 5):
         xff = os.environ.get("XFF") or random_public_ip()
         try:
-            log(f"attempt {attempt}/3", "xff", xff)
+            log(f"attempt {attempt}/4", "xff", xff)
             x5sec, expires = solve(xff, chat_id)
             publish(x5sec, expires)
             log("done")
