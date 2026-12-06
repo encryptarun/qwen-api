@@ -37,24 +37,21 @@ QWEN_MODEL = os.environ.get("QWEN_MODEL", "qwen3.7-plus")
 QWEN_CLIENT_VERSION = os.environ.get("QWEN_CLIENT_VERSION", "0.3.50")
 QWEN_BX_VERSION = os.environ.get("QWEN_BX_VERSION", "2.5.37")
 PUBLIC_IP_FIRST_OCTETS = (
-    11,
-    23,
-    45,
-    77,
-    84,
-    89,
-    93,
-    95,
-    104,
-    109,
-    141,
-    151,
-    176,
-    185,
-    194,
-    203,
-    212,
-    217,
+    24,
+    64,
+    66,
+    68,
+    69,
+    70,
+    71,
+    73,
+    74,
+    75,
+    76,
+    96,
+    97,
+    98,
+    184,
 )
 
 
@@ -258,11 +255,11 @@ def publish(x5sec: str, expires: int) -> None:
 
 
 def main() -> int:
-    xff = os.environ.get("XFF") or random_public_ip()
     chat_id = os.environ.get("CHAT_ID") or str(uuid.uuid4())
     last_error: Exception | None = None
 
-    for attempt in range(1, 4):
+    for attempt in range(1, 5):
+        xff = os.environ.get("XFF") or random_public_ip()
         try:
             log(f"attempt {attempt}/3", "xff", xff)
             x5sec, expires = solve(xff, chat_id)
