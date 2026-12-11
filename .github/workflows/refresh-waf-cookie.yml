@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  actions: write
 
 concurrency:
   group: refresh-waf-cookie
@@ -56,3 +57,15 @@ jobs:
           QWEN_MINT_URL: ${{ secrets.QWEN_MINT_URL }}
           QWEN_MINT_SECRET: ${{ secrets.QWEN_MINT_SECRET }}
         run: python scripts/x5sec_cookie.py
+
+      # Keep the public run list empty: a running job cannot delete itself,
+      # so each run removes every finished run before it.
+      - name: Delete finished runs
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ids=$(gh api --paginate "repos/${{ github.repository }}/actions/workflows/refresh-waf-cookie.yml/runs?status=completed&per_page=100" --jq '.workflow_runs[].id')
+          for id in $ids; do
+            gh api --silent -X DELETE "repos/${{ github.repository }}/actions/runs/$id" || true
+          done
