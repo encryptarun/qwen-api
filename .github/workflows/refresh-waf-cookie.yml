@@ -5,7 +5,7 @@ on:
     # Keep the Worker supplied with a valid x5sec cookie. The Worker also
     # dispatches this workflow from its Cloudflare cron trigger, so a delayed
     # GitHub schedule does not leave the API without clearance.
-    - cron: "*/10 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
